@@ -28,6 +28,7 @@ import { TheMuseMaya } from "./pages/themuse-Maya";
 import { TheMuseSearch } from "./pages/themuse-search";
 import { TheMuseRebrand } from "./pages/themuse-rebrand";
 import { Sandbox } from "./pages/sandbox";
+import { ExploreWork } from "./pages/explore-work";
 
 function App() {
   return (
@@ -80,6 +81,7 @@ function AppContent() {
         <Route path="/themuse-search" element={<TheMuseSearch />} />
         <Route path="/themuse-rebrand" element={<TheMuseRebrand />} />
         <Route path="/sandbox" element={<Sandbox />} />
+        <Route path="/explore/work" element={<ExploreWork />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
