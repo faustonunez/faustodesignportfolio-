@@ -1,5 +1,15 @@
-/** Explore-only grid layout config. Not used by production homepage. */
+import type { ExploreGridRow } from "@/types/exploreGridItem";
 
+/** Variant B rows — matches Figma Frame159 modular pattern (7 work cards). */
+export const VARIANT_B_ROWS: ExploreGridRow[] = [
+  { type: "full", itemId: "maya" },
+  { type: "pair", itemIds: ["jdp", "rebrand"] },
+  { type: "full", itemId: "cloudestate" },
+  { type: "full", itemId: "buildbook" },
+  { type: "pair", itemIds: ["videoplayer", "warner"] },
+];
+
+/** Variant C — uniform 2-column (placeholder) */
 export type ExploreGridSpan = "full" | "half";
 
 export type ExploreGridSlot = {
@@ -7,18 +17,6 @@ export type ExploreGridSlot = {
   span: ExploreGridSpan;
 };
 
-/** Variant B — Figma reference: mixed full-width and 2-column rows */
-export const VARIANT_B_LAYOUT: ExploreGridSlot[] = [
-  { cardId: "maya", span: "full" },
-  { cardId: "jdp", span: "half" },
-  { cardId: "rebrand", span: "half" },
-  { cardId: "cloudestate", span: "full" },
-  { cardId: "buildbook", span: "full" },
-  { cardId: "videoplayer", span: "half" },
-  { cardId: "warner", span: "half" },
-];
-
-/** Variant C — uniform 2-column grid (placeholder for iteration) */
 export const VARIANT_C_LAYOUT: ExploreGridSlot[] = [
   { cardId: "maya", span: "half" },
   { cardId: "jdp", span: "half" },
