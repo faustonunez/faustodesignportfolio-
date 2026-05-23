@@ -18,7 +18,7 @@ export function WorkSandboxToggle({ mode, onChange }: WorkSandboxToggleProps) {
         aria-selected={mode === "work"}
         onClick={() => onChange("work")}
         className={[
-          "rounded-2xl px-4 py-4 text-2xl leading-[1.2] transition-colors",
+          "rounded-2xl px-4 py-4 font-lato text-2xl leading-[1.2] transition-colors",
           mode === "work"
             ? "bg-white text-brand-secondary-60 shadow-sm"
             : "text-brand-secondary-60 hover:opacity-80",
@@ -32,7 +32,7 @@ export function WorkSandboxToggle({ mode, onChange }: WorkSandboxToggleProps) {
         aria-selected={mode === "sandbox"}
         onClick={() => onChange("sandbox")}
         className={[
-          "rounded-2xl px-4 py-4 text-2xl leading-[1.2] transition-colors",
+          "rounded-2xl px-4 py-4 font-lato text-2xl leading-[1.2] transition-colors",
           mode === "sandbox"
             ? "bg-white text-brand-secondary-60 shadow-sm"
             : "text-brand-secondary-60 hover:opacity-80",

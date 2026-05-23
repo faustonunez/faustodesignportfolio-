@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { useSearchParams } from "react-router-dom";
 
+import { Hero } from "@/components/Hero";
 import {
   LayoutToggle,
   parseLayoutParam,
@@ -47,11 +48,9 @@ export function ExploreWork() {
           </p>
         </div>
 
-        <div className="responsive-width sticky top-[72px] z-20 w-full bg-brand-greys-0/95 py-6 backdrop-blur-sm">
-          <LayoutToggle active={layout} onChange={setLayout} />
-        </div>
-
+        <Hero />
         <ActiveVariant layout={layout} />
+        <LayoutToggle active={layout} onChange={setLayout} />
       </div>
     </div>
   );

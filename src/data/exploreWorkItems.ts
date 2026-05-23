@@ -1,5 +1,7 @@
+import TheMuseSearchHeroImg from "@/assets/images/search/themuse-search-hero.png";
 import { getCardsForHomepage } from "@/data/projectCards";
 import type { ExploreFilterId, ExploreGridItem } from "@/types/exploreGridItem";
+
 function tagsFromBadges(
   badges: string[],
   company: string,
@@ -29,7 +31,9 @@ function tagsFromBadges(
   }
   if (
     normalized.some((b) =>
-      ["ai", "prototyping", "mobile"].some((k) => b.includes(k)),
+      ["ai", "prototyping", "mobile", "0→1", "0->1"].some((k) =>
+        b.includes(k),
+      ),
     )
   ) {
     tags.add("zero-to-one");
@@ -44,20 +48,83 @@ function tagsFromBadges(
   return [...tags];
 }
 
+/** Figma copy overrides for Frame159 (node 14551:17518). */
+const FIGMA_OVERRIDES: Record<
+  string,
+  Partial<Pick<ExploreGridItem, "company" | "title" | "badges" | "imageAspect">>
+> = {
+  maya: {
+    title: "Rethinking Content Discovery Through AI",
+    badges: ["AI-Powered", "Branding", "0→1"],
+  },
+  jdp: {
+    badges: ["User Research", "B2C", "Usability Testing"],
+  },
+  rebrand: {
+    title: "The Muse’s Rebranding and evolving Design System",
+    badges: ["Design System", "Branding", "Marketplace"],
+    imageAspect: "full",
+  },
+  search: {
+    company: "The Muse",
+    title: "The Muse Search Page Redesign",
+    badges: ["Design System", "Usability Testing", "A/B Testing"],
+  },
+  cloudestate: {
+    company: "Cloudestate",
+    badges: ["SaaS", "Design System", "B2B", "0→1"],
+  },
+  buildbook: {
+    company: "Buildbook",
+    title: "New approach to construction management",
+    badges: ["Mobile", "B2B2C", "Design System", "0→1"],
+  },
+  videoplayer: {
+    company: "Warner bros.",
+    title: "Designing an adaptable video player",
+    badges: ["Design System", "User Research", "Media & Entertainment"],
+  },
+  warner: {
+    company: "Warner bros.",
+    title: "Systematizing a web video streaming experience",
+    badges: ["Design System", "Media & Entertainment"],
+  },
+};
+
 function cardToExploreItem(
   card: ReturnType<typeof getCardsForHomepage>[number],
 ): ExploreGridItem {
+  const overrides = FIGMA_OVERRIDES[card.id] ?? {};
+  const badges = overrides.badges ?? card.badges ?? [];
+  const company = overrides.company ?? card.subtitle;
+
   return {
     id: card.id,
-    company: card.subtitle,
-    title: card.title,
+    company,
+    title: overrides.title ?? card.title,
     image: card.image,
     link: card.link ?? "#",
-    badges: card.badges ?? [],
-    filterTags: tagsFromBadges(card.badges ?? [], card.subtitle),
+    badges,
+    filterTags: tagsFromBadges(badges, company),
     imageClassName: card.imageClassName,
+    imageAspect: overrides.imageAspect,
   };
 }
 
-export const EXPLORE_WORK_ITEMS: ExploreGridItem[] =
-  getCardsForHomepage().map(cardToExploreItem);
+const searchExploreItem: ExploreGridItem = {
+  id: "search",
+  company: "The Muse",
+  title: "The Muse Search Page Redesign",
+  image: TheMuseSearchHeroImg,
+  link: "/themuse-search",
+  badges: ["Design System", "Usability Testing", "A/B Testing"],
+  filterTags: tagsFromBadges(
+    ["Design System", "Usability Testing", "A/B Testing"],
+    "The Muse",
+  ),
+};
+
+export const EXPLORE_WORK_ITEMS: ExploreGridItem[] = [
+  ...getCardsForHomepage().map(cardToExploreItem),
+  searchExploreItem,
+];

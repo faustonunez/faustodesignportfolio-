@@ -4,20 +4,36 @@ import type { ExploreGridItem, ExploreGridSpan } from "@/types/exploreGridItem";
 type ModularProjectCardProps = {
   item: ExploreGridItem;
   span: ExploreGridSpan;
+  /** Figma Variant C (node 14551:17782) — compact title scale. */
+  density?: "default" | "compact";
 };
 
-export function ModularProjectCard({ item, span }: ModularProjectCardProps) {
-  const { company, title, image, video, link, badges, imageClassName } = item;
+export function ModularProjectCard({
+  item,
+  span,
+  density = "default",
+}: ModularProjectCardProps) {
+  const {
+    company,
+    title,
+    image,
+    video,
+    link,
+    badges,
+    imageClassName,
+    imageAspect,
+  } = item;
   const [videoError, setVideoError] = useState(false);
   const showVideo = Boolean(video) && !videoError;
 
+  const effectiveSpan = imageAspect ?? span;
   const aspectClass =
-    span === "full" ? "aspect-[1673/941]" : "aspect-[717/403]";
+    effectiveSpan === "half" ? "aspect-[717/403]" : "aspect-[1673/941]";
 
   const body = (
     <article className="group flex w-full flex-col overflow-hidden">
       <div
-        className={`relative w-full overflow-hidden bg-brand-secondary-10 ${aspectClass}`}
+        className={`relative w-full overflow-hidden rounded-lg bg-brand-secondary-10 ${aspectClass}`}
       >
         {showVideo ? (
           <video
@@ -38,12 +54,18 @@ export function ModularProjectCard({ item, span }: ModularProjectCardProps) {
         ) : null}
       </div>
 
-      <div className="flex flex-col gap-4 pt-6 pr-0 md:pr-8">
+      <div className="flex flex-col gap-4 pr-8 pt-6">
         <div className="flex flex-col gap-2">
-          <p className="font-lato text-brand-secondary-40 text-base uppercase tracking-[0.3em]">
+          <p className="font-lato text-base uppercase leading-none tracking-[0.3em] text-brand-secondary-40">
             {company}
           </p>
-          <h3 className="font-acumin text-brand-secondary-100-text text-[28px] font-black leading-[1.2] tracking-wide group-hover:underline md:text-[32px]">
+          <h3
+            className={
+              density === "compact"
+                ? "font-acumin text-[20px] font-black leading-[1.2] tracking-[1px] text-brand-secondary-100-text group-hover:underline"
+                : "font-acumin text-[32px] font-black leading-[1.2] tracking-[0.05em] text-brand-secondary-100-text group-hover:underline"
+            }
+          >
             {title}
           </h3>
         </div>
@@ -72,7 +94,7 @@ export function ModularProjectCard({ item, span }: ModularProjectCardProps) {
         href={link}
         target="_blank"
         rel="noopener noreferrer"
-        className="block h-full"
+        className="block h-full min-w-0"
       >
         {body}
       </a>
@@ -80,7 +102,7 @@ export function ModularProjectCard({ item, span }: ModularProjectCardProps) {
   }
 
   return (
-    <a href={link} className="block h-full">
+    <a href={link} className="block h-full min-w-0">
       {body}
     </a>
   );

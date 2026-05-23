@@ -22,7 +22,7 @@ export function ExploreFilterBar({
 
   return (
     <nav
-      className="flex flex-wrap items-center justify-end gap-4 md:gap-6"
+      className="flex flex-wrap items-center justify-end gap-4 md:gap-6 lg:gap-6"
       aria-label="Project filters"
     >
       {visibleFilters.map((option) => {

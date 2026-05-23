@@ -5,9 +5,9 @@ const LAYOUT_OPTIONS: {
   label: string;
   hint: string;
 }[] = [
-  { id: "a", label: "Current", hint: "Production horizontal cards" },
-  { id: "b", label: "Modular", hint: "Figma reference grid" },
-  { id: "c", label: "Alt", hint: "2-column placeholder — iterate here" },
+  { id: "a", label: "Variant A", hint: "Production horizontal cards" },
+  { id: "b", label: "Variant B", hint: "Figma reference grid" },
+  { id: "c", label: "Variant C", hint: "3-column compact grid" },
 ];
 
 type LayoutToggleProps = {
@@ -17,9 +17,12 @@ type LayoutToggleProps = {
 
 export function LayoutToggle({ active, onChange }: LayoutToggleProps) {
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div
+      className="fixed bottom-6 right-6 z-50 md:bottom-8 md:right-8"
+      role="presentation"
+    >
       <div
-        className="inline-flex rounded-full border border-brand-secondary-10 bg-white p-1 shadow-sm"
+        className="inline-flex rounded-full border border-brand-secondary-10 bg-white/95 p-1 shadow-lg backdrop-blur-sm"
         role="tablist"
         aria-label="Work grid layout variant"
       >
@@ -31,11 +34,12 @@ export function LayoutToggle({ active, onChange }: LayoutToggleProps) {
               type="button"
               role="tab"
               aria-selected={isActive}
+              title={option.hint}
               onClick={() => onChange(option.id)}
               className={[
-                "rounded-full px-5 py-2 text-sm font-semibold transition-colors",
+                "rounded-full px-4 py-2 text-xs font-semibold transition-colors md:px-5 md:text-sm",
                 isActive
-                  ? "bg-brand-secondary-60 text-white"
+                  ? "bg-brand-secondary-60 text-white shadow-sm"
                   : "text-brand-secondary-40 hover:text-brand-secondary-60",
               ].join(" ")}
             >
@@ -44,9 +48,6 @@ export function LayoutToggle({ active, onChange }: LayoutToggleProps) {
           );
         })}
       </div>
-      <p className="text-brand-secondary-40 text-center text-sm">
-        {LAYOUT_OPTIONS.find((o) => o.id === active)?.hint}
-      </p>
     </div>
   );
 }

@@ -23,8 +23,12 @@ export type ExploreGridItem = {
   /** Maps card to Figma subnav filter chips */
   filterTags: ExploreFilterId[];
   imageClassName?: string;
+  /** Half-width cards in a pair row can use full-row aspect ratio (e.g. rebrand). */
+  imageAspect?: ExploreGridSpan;
 };
 
 export type ExploreGridRow =
   | { type: "full"; itemId: string }
-  | { type: "pair"; itemIds: [string, string] };
+  | { type: "pair"; itemIds: [string, string] }
+  /** Variant C — Figma Sections (node 14551:17782), e.g. 3-column last row. */
+  | { type: "row"; columns: 2 | 3; itemIds: string[] };
