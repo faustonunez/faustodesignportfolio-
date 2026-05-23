@@ -40,7 +40,7 @@ export function CloudEstate() {
           subtitleLabel={"Introduction"}
           mainTextBlockProps={{
             description:
-              "SabalFin is an integrated real estate asset management business that has helped Oaktree to close over €6.2 billion of investments. We got to work on a solution to optimize their existing asset management workflow. It was a fully remote project with the entire team distributed in the US, London, Moscow, and Uzbekistan",
+              "SabalFin is an integrated real estate asset management business that has helped Oaktree to close over €6.2 billion of investments. We got to work on a solution to optimize their existing asset management workflow. It was a fully remote project with the entire team distributed in the US, London, Moscow, and Uzbekistan.",
             className: "custom-class",
           }}
           labelDescriptionProps={{
@@ -50,7 +50,7 @@ export function CloudEstate() {
               {
                 label: "Skills:",
                 description:
-                  "Information Architecture, Research, Wireframing, Prototyping, UI Design, Interactions, System Desig",
+                  "Information Architecture, Research, Wireframing, Prototyping, UI Design, Interactions, System Design",
               },
             ],
             className: "custom-class",
@@ -71,14 +71,14 @@ export function CloudEstate() {
             <MainTextBlock
               title={"The Challenge"}
               description={
-                "One of SabalFin’s biggest challenge was inputting, manipulating, and managing large amounts of data, their current solution with Microsoft 365 apps worked, but they looked for a more cater and efficient way to do it"
+                "One of SabalFin's biggest challenges was inputting, manipulating, and managing large amounts of data. Their Microsoft 365 workflow worked, but they wanted a more tailored and efficient approach."
               }
               className=""
             />
             <MainTextBlock
               title={"Project Kick off"}
               description={
-                "After conducting stakeholder interviews with all the parties involved, collected all their research, documentation, and wireframes, I proceed to review it and dive deep into the insights and requirements."
+                "After conducting stakeholder interviews with all parties involved, I collected their research, documentation, and wireframes, then reviewed everything and dug into the insights and requirements."
               }
               className="pt-4"
             />
@@ -113,7 +113,7 @@ export function CloudEstate() {
               <MainTextBlock
                 title={"About the user"}
                 description={[
-                  "To keep in the needs of the intended user in mind, I created a provisional user persona based on the existing insights provided by the client.",
+                  "To keep the intended user's needs in mind, I created a provisional user persona based on existing insights from the client.",
                 ]}
                 className=" responsive-width-case-study"
                 isDarkTheme={true}
@@ -139,7 +139,7 @@ export function CloudEstate() {
             <MainTextBlock
               title={"Abstracting the system"}
               description={
-                "In order to better understand the system, I broke the app structure down to its simplest forms, from the very beginning we wanted to approach this with an atomic design thinking, we knew it was going to be a massive undertaking and the scalability of the system was essentials."
+                "In order to better understand the system, I broke the app structure down to its simplest forms, from the very beginning we wanted to approach this with an atomic design thinking, we knew it was going to be a massive undertaking and the scalability of the system was essential."
               }
               className=" responsive-width-case-study"
             />
@@ -185,7 +185,7 @@ export function CloudEstate() {
                 <li className="custom-li text-left">
                   <p>
                     <strong> Admin Governance:</strong> Allow Admins to set user
-                    permissions for all asset managers and setup deals
+                    permissions for all asset managers and set up deal
                     structures
                   </p>
                 </li>
@@ -232,7 +232,7 @@ export function CloudEstate() {
                     title={"Brainstorming ideas"}
                     showTitle={true}
                     description={
-                      "Once we had a good understanding of the system architecture, I proceeded to conceptualize the app’s overall experience. I went through various round sketching exploring different solutions, then narrowed them down to a few and discussed it with the client."
+                      "Once we had a good understanding of the system architecture, I proceeded to conceptualize the app’s overall experience. I went through various rounds of sketching, exploring different solutions, then narrowed them down to a few and discussed them with the client."
                     }
                     className=" w-full h-auto"
                   />
@@ -252,12 +252,11 @@ export function CloudEstate() {
         {/*   SECTION 6 - Design Principles  */}
 
         <div className="responsive-section-y-case-study flex  flex-col justify-between items-center space-y-4 ">
-          <Subtitle label="Define" />
           <div className="responsive-width-case-study flex  flex-col justify-between items-center ">
             <MainTextBlock
               title={"Design Principles"}
               description={
-                "As we set to start creating higher fidelity mockups, we agreed on a set of design principles to help guide and anchor us on what was important"
+                "As we set out to create higher-fidelity mockups, we agreed on design principles to guide us and anchor what mattered most. "
               }
               className=" "
             />
@@ -284,7 +283,7 @@ export function CloudEstate() {
               <MainTextBlock
                 title={"Cash Management App"}
                 description={
-                  "The Cash Management app was the first one to be work on.  After collecting the user insights, we proceed to turn those into user stories. A few samples of those were, as an Asset Manager: "
+                  "The Cash Management app was the first one we worked on.  After collecting the user insights, we proceeded to turn those into user stories. A few examples, framed as an asset manager: "
                 }
                 className=" "
               />
@@ -303,8 +302,8 @@ export function CloudEstate() {
                 </li>
                 <li className="custom-li text-left">
                   <p>
-                    I need to be able to edit transactions so that I update the
-                    transaction information
+                    I need to be able to edit transactions so that I can update
+                    the transaction information
                   </p>
                 </li>
                 <li className="custom-li text-left">
@@ -321,7 +320,7 @@ export function CloudEstate() {
               <MainTextBlock
                 title={"Design Exploration"}
                 description={
-                  "We went through multiple rounds of design iterations. One thing that we wanted to define well from the very beginning was the overall navigational structures since this was going to set the foundations for all the following apps. "
+                  "We went through multiple rounds of design iterations. One thing that we wanted to define well from the very beginning was the overall navigation structure, since this was going to set the foundations for all the following apps. "
                 }
                 titleClassName=" text-[26px]  "
               />
@@ -337,7 +336,7 @@ export function CloudEstate() {
               <MainTextBlock
                 title={"Table Research"}
                 description={
-                  "interactions, and information architecture. This helped me and the rest of the team have a better understanding of what we needed to account for and apply it within our own user’s context. "
+                  "I researched table patterns, interactions, and information architecture. This helped me and the rest of the team have a better understanding of what we needed to account for and apply it within our own users’ context. "
                 }
                 titleClassName=" text-[26px]  "
               />
@@ -378,7 +377,7 @@ export function CloudEstate() {
             <MainTextBlock
               title={"Asset Management App"}
               description={
-                "The asset management app was the second app we worked on. It dealt with complex strings of data that users typically have to review in their day-to-day. The streamlining of the data was going to be key for easy parsing and analyzing during the reviewing process. Also, the ability for Asset Managers to attached notes along each level of the data structure was essentials for maintaining transparency and keeping everyone in the know of what’s happening within each deal."
+                "The Asset Management app was the second app we worked on. It dealt with complex strings of data that users typically have to review in their day-to-day. The streamlining of the data was going to be key for easy parsing and analyzing during the reviewing process. Also, the ability for asset managers to attach notes at each level of the data structure was essential for transparency and keeping everyone in the know about what was happening within each deal."
               }
               className=" responsive-width-case-study"
             />
@@ -402,7 +401,7 @@ export function CloudEstate() {
             <MainTextBlock
               title={"Admin"}
               description={
-                "The Admin Governance app allowed Asset Managers and Team Leads to setup deal structures and permissions at each level of the data structure. A user goal was to make the whole table configuration experience as intuitive as possible to lessen the learning curve. We use WYSIWYG(What you see is what you get) approach, allowing managers to see visually configure tables and seeing what they were building instantly."
+                "The Admin Governance app allowed Asset Managers and Team Leads to set up deal structures and permissions at each level of the data structure. A user goal was to make the whole table configuration experience as intuitive as possible to lessen the learning curve. We used a WYSIWYG (what you see is what you get) approach so managers could visually configure tables and see what they were building in real time."
               }
               className=" responsive-width-case-study"
             />
@@ -426,7 +425,7 @@ export function CloudEstate() {
             <MainTextBlock
               title={"Design System"}
               description={
-                "Towards the end of having worked on the three apps, we ended with a design system which it worked harmoniously across the three app and which it was flexible as the product kept growing."
+                "After working on all three apps, we had a design system that worked harmoniously across them and stayed flexible as the product grew."
               }
               className=" responsive-width-case-study"
               isDarkTheme={true}
@@ -455,27 +454,27 @@ export function CloudEstate() {
               <ol className="custom-counter space-y-4 responsive-width-case-study">
                 <li className="custom-li text-left">
                   <p>
-                    We’ve had design and build 3 modules which Sabal employees
-                    had started to use as a beta version.
+                    We designed and built three modules that SabalFin employees
+                    had started using as a beta.
                   </p>
                 </li>
                 <li className="custom-li text-left">
                   <p>
                     We created a design system on which other designers and
-                    developer could continue to build on
+                    developers could continue to build on.
                   </p>
                 </li>
                 <li className="custom-li text-left">
                   <p>
-                    We had a beta version of the product which SabalFin had to
-                    started to pitch to other potential clients and investors
+                    We had a beta version of the product which SabalFin had
+                    started pitching to other potential clients and investors.
                   </p>
                 </li>
                 <li className="custom-li text-left">
                   <p>
                     Cross-team design collaboration was starting to become
                     challenging. We started to look into Invision Design Manager
-                    to shared the design system and collaborate
+                    to share the design system and collaborate.
                   </p>
                 </li>
               </ol>

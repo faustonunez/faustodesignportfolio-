@@ -293,8 +293,8 @@ export function TheMuseRebrand() {
                   </li>
                   <li>
                     <strong>Fragmented technical architecture:</strong> The site
-                    lived across multiple repos Design System (DS), Job
-                    Renderer, the Muse Frontend (MFE)
+                    lived across multiple repos: Design System (DS), Job
+                    Renderer, The Muse Frontend (MFE)
                   </li>
                   <li>
                     <strong>No formal design system process existed:</strong>{" "}
@@ -323,7 +323,6 @@ export function TheMuseRebrand() {
 
         <div className="responsive-section-y-case-study flex flex-col justify-center items-center">
           <div className="responsive-width-case-study flex flex-col space-y-6 mt-10">
-            <Subtitle label="Define" />
             <MainTextBlock
               title={"The Opportunity"}
               description={
@@ -364,7 +363,7 @@ export function TheMuseRebrand() {
                 <NumberedItem
                   number={1}
                   title="Light Refresh:"
-                  description="Execute an update on the job seeker site (advice and marketplace) to apply the new colors, typography, and logos without altering the underlying UX or site structure"
+                  description="Execute an update on the job seeker site (Advice and Marketplace) to apply the new colors, typography, and logos without altering the underlying UX or site structure"
                 />
                 <NumberedItem
                   number={2}
@@ -374,7 +373,7 @@ export function TheMuseRebrand() {
                 <NumberedItem
                   number={3}
                   title="Establishing the Workflow:"
-                  description=" Develop a robust, documented workflow to govern how the design system would expand after the initial light refresh"
+                  description="Develop a robust, documented workflow to govern how the design system would expand after the initial light refresh"
                 />
               </div>
             </div>
@@ -393,7 +392,7 @@ export function TheMuseRebrand() {
             <MainTextBlock
               title={"Initial Design Approach"}
               description={
-                "After having done all the discovery and defining work, between the design team and other key stakeholders, we hashed out a set of principles to help guide us during the exploration and design phase."
+                "After having done all the discovery and defining work between the design team and other key stakeholders, we hashed out a set of principles to help guide us during the exploration and design phase."
               }
               className="w-full mb-0"
               titleClassName="text-brand-secondary-60"
