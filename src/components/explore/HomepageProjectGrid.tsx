@@ -1,0 +1,148 @@
+import { Link } from "react-router-dom";
+
+import { itemMatchesFilter } from "@/data/exploreFilters";
+import type { ExploreFilterId, ExploreGridItem, ExploreGridRow } from "@/types/exploreGridItem";
+
+import { HomepageProjectCard } from "./HomepageProjectCard";
+
+type HomepageProjectGridProps = {
+  rows: ExploreGridRow[];
+  items: ExploreGridItem[];
+  activeFilter: ExploreFilterId;
+  compactSpacing?: boolean;
+  scrollReveal?: boolean;
+};
+
+const scrollRevealAttr = (enabled: boolean) =>
+  enabled ? ({ "data-scroll-reveal": true } as const) : {};
+
+function filterItems(
+  items: ExploreGridItem[],
+  filterId: ExploreFilterId,
+): ExploreGridItem[] {
+  return items.filter((item) => itemMatchesFilter(item, filterId));
+}
+
+export function HomepageProjectGrid({
+  rows,
+  items,
+  activeFilter,
+  compactSpacing = false,
+  scrollReveal = false,
+}: HomepageProjectGridProps) {
+  const visibleIds = new Set(
+    filterItems(items, activeFilter).map((item) => item.id),
+  );
+  const itemsById = new Map(items.map((item) => [item.id, item]));
+  const hasVisible = filterItems(items, activeFilter).length > 0;
+
+  return (
+    <div
+      id="work"
+      className={
+        compactSpacing
+          ? "flex w-full flex-col items-center pb-16 pt-8 md:pt-10"
+          : "flex w-full flex-col items-center pb-16 pt-6"
+      }
+      style={{ scrollMarginTop: "150px" }}
+    >
+      <div className="flex w-full max-w-[1600px] flex-col gap-12">
+        {rows.map((row, rowIndex) => {
+          if (row.type === "featured-split") {
+            const featured = visibleIds.has(row.featuredId)
+              ? itemsById.get(row.featuredId)
+              : undefined;
+            const stackItems = row.stackIds
+              .map((id) => (visibleIds.has(id) ? itemsById.get(id) : undefined))
+              .filter((item): item is ExploreGridItem => Boolean(item));
+
+            if (!featured && stackItems.length === 0) return null;
+
+            return (
+              <div
+                key={`featured-split-${rowIndex}`}
+                className="flex flex-col gap-4 lg:flex-row lg:items-stretch lg:gap-4"
+              >
+                {featured ? (
+                  <div
+                    className="flex min-h-0 min-w-0 flex-1 flex-col"
+                    {...scrollRevealAttr(scrollReveal)}
+                  >
+                    <HomepageProjectCard
+                      item={featured}
+                      imageAspect="featured"
+                      imageStretch
+                    />
+                  </div>
+                ) : null}
+                {stackItems.length > 0 ? (
+                  <div className="flex w-full flex-col gap-4 lg:w-[485px] lg:shrink-0">
+                    {stackItems.map((item) => (
+                      <div key={item.id} {...scrollRevealAttr(scrollReveal)}>
+                        <HomepageProjectCard item={item} />
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            );
+          }
+
+          if (row.type === "row") {
+            const rowItems = row.itemIds
+              .map((id) =>
+                visibleIds.has(id) ? itemsById.get(id) : undefined,
+              )
+              .filter((item): item is ExploreGridItem => Boolean(item));
+
+            if (rowItems.length === 0) return null;
+
+            const columns =
+              row.columns === 3 && rowItems.length < 3 ? rowItems.length : row.columns;
+            const gridClass =
+              columns === 3
+                ? "grid grid-cols-1 gap-4 md:grid-cols-3"
+                : columns === 2
+                  ? "grid grid-cols-1 gap-4 md:grid-cols-2"
+                  : "grid grid-cols-1 gap-4";
+
+            return (
+              <div
+                key={`row-${row.itemIds.join("-")}-${rowIndex}`}
+                className={gridClass}
+              >
+                {rowItems.map((item) => (
+                  <div key={item.id} {...scrollRevealAttr(scrollReveal)}>
+                    <HomepageProjectCard item={item} />
+                  </div>
+                ))}
+              </div>
+            );
+          }
+
+          return null;
+        })}
+
+        {!hasVisible && (
+          <p className="py-16 text-center font-lato text-lg text-brand-secondary-40">
+            No projects match this filter.
+          </p>
+        )}
+      </div>
+
+      {hasVisible && (
+        <div
+          className="mt-12 flex justify-center"
+          {...scrollRevealAttr(scrollReveal)}
+        >
+          <Link
+            to="/projects"
+            className="rounded-full border-2 border-brand-secondary-100-text px-10 py-2 font-lato text-[18px] leading-[1.4] text-brand-secondary-100-text transition-opacity hover:opacity-80"
+          >
+            View Archive Projects
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}

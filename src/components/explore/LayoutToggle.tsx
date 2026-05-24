@@ -1,13 +1,15 @@
-export type ExploreLayoutId = "a" | "b" | "c";
+export type ExploreLayoutId = "a" | "b" | "c" | "d1" | "d2";
 
 const LAYOUT_OPTIONS: {
   id: ExploreLayoutId;
   label: string;
   hint: string;
 }[] = [
-  { id: "a", label: "Variant A", hint: "Production horizontal cards" },
-  { id: "b", label: "Variant B", hint: "Figma reference grid" },
-  { id: "c", label: "Variant C", hint: "3-column compact grid" },
+  { id: "a", label: "A", hint: "Production horizontal cards" },
+  { id: "b", label: "B", hint: "Figma modular grid" },
+  { id: "c", label: "C", hint: "3-column compact grid" },
+  { id: "d1", label: "D1", hint: "Featured grid + full-viewport hero" },
+  { id: "d2", label: "D2", hint: "Featured grid + compact hero, no filters" },
 ];
 
 type LayoutToggleProps = {
@@ -37,7 +39,7 @@ export function LayoutToggle({ active, onChange }: LayoutToggleProps) {
               title={option.hint}
               onClick={() => onChange(option.id)}
               className={[
-                "rounded-full px-4 py-2 text-xs font-semibold transition-colors md:px-5 md:text-sm",
+                "rounded-full px-3 py-2 text-xs font-semibold transition-colors sm:px-4 md:px-4",
                 isActive
                   ? "bg-brand-secondary-60 text-white shadow-sm"
                   : "text-brand-secondary-40 hover:text-brand-secondary-60",
@@ -53,6 +55,10 @@ export function LayoutToggle({ active, onChange }: LayoutToggleProps) {
 }
 
 export function parseLayoutParam(value: string | null): ExploreLayoutId {
-  if (value === "b" || value === "c") return value;
+  if (value === "b" || value === "c" || value === "d1" || value === "d2") {
+    return value;
+  }
+  // Legacy explore links
+  if (value === "d") return "d1";
   return "a";
 }

@@ -10,6 +10,7 @@ import {
 import { WorkGridVariantA } from "@/components/explore/WorkGridVariantA";
 import { WorkGridVariantB } from "@/components/explore/WorkGridVariantB";
 import { WorkGridVariantC } from "@/components/explore/WorkGridVariantC";
+import { WorkGridVariantD } from "@/components/explore/WorkGridVariantD";
 
 function ActiveVariant({ layout }: { layout: ExploreLayoutId }) {
   switch (layout) {
@@ -17,9 +18,24 @@ function ActiveVariant({ layout }: { layout: ExploreLayoutId }) {
       return <WorkGridVariantB />;
     case "c":
       return <WorkGridVariantC />;
+    case "d1":
+      return <WorkGridVariantD />;
+    case "d2":
+      return (
+        <WorkGridVariantD
+          showFilters={false}
+          centerSandboxToggle
+          compactSpacing
+          scrollReveal
+        />
+      );
     default:
       return <WorkGridVariantA />;
   }
+}
+
+function usesCompactHero(layout: ExploreLayoutId): boolean {
+  return layout === "d2";
 }
 
 export function ExploreWork() {
@@ -48,7 +64,7 @@ export function ExploreWork() {
           </p>
         </div>
 
-        <Hero />
+        <Hero fitViewport={!usesCompactHero(layout)} />
         <ActiveVariant layout={layout} />
         <LayoutToggle active={layout} onChange={setLayout} />
       </div>

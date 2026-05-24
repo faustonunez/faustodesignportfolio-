@@ -28,7 +28,11 @@ export function ModularProjectCard({
 
   const effectiveSpan = imageAspect ?? span;
   const aspectClass =
-    effectiveSpan === "half" ? "aspect-[717/403]" : "aspect-[1673/941]";
+    effectiveSpan === "half"
+      ? "aspect-[717/403]"
+      : effectiveSpan === "featured"
+        ? "aspect-[671/372]"
+        : "aspect-[1673/941]";
 
   const body = (
     <article className="group flex w-full flex-col overflow-hidden">

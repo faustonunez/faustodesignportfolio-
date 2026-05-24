@@ -70,6 +70,10 @@ export function ModularProjectGrid({
             );
           }
 
+          if (row.type === "featured-split") {
+            return null;
+          }
+
           if (row.type === "row") {
             const rowItems = row.itemIds
               .map((id) =>
@@ -100,6 +104,8 @@ export function ModularProjectGrid({
               </div>
             );
           }
+
+          if (row.type !== "pair") return null;
 
           const pairItems = row.itemIds
             .map((id) => (visibleIds.has(id) ? itemsById.get(id) : undefined))

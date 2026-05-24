@@ -24,3 +24,23 @@ export const VARIANT_C_ROWS: ExploreGridRow[] = [
   { type: "pair", itemIds: ["search", "cloudestate"] },
   { type: "row", columns: 3, itemIds: ["videoplayer", "warner"] },
 ];
+
+/** Variant D rows — Figma Sections (node 14538:11015). */
+export const VARIANT_D_ROWS: ExploreGridRow[] = [
+  {
+    type: "featured-split",
+    featuredId: "jdp",
+    stackIds: ["maya", "rebrand"],
+  },
+  { type: "row", columns: 3, itemIds: ["cloudestate", "buildbook", "search"] },
+];
+
+/** Sandbox layout for Variant D explore toggle. */
+export const VARIANT_D_SANDBOX_ROWS: ExploreGridRow[] = [
+  {
+    type: "featured-split",
+    featuredId: "sandbox-event-parser",
+    stackIds: ["sandbox-photography", "sandbox-donut"],
+  },
+  { type: "row", columns: 3, itemIds: ["sandbox-designers-hub"] },
+];
