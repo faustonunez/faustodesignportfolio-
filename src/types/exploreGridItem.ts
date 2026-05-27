@@ -37,4 +37,12 @@ export type ExploreGridRow =
       type: "featured-split";
       featuredId: string;
       stackIds: [string, string];
+    }
+  /** Variant D4 — full-width featured hero card. */
+  | { type: "featured-hero"; itemId: string }
+  /** Variant D4 — two cards with 1.4fr / 1fr ratio on desktop. */
+  | {
+      type: "asymmetric-pair";
+      itemIds: [string, string];
+      ratio?: [number, number];
     };

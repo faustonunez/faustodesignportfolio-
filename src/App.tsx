@@ -29,6 +29,7 @@ import { TheMuseSearch } from "./pages/themuse-search";
 import { TheMuseRebrand } from "./pages/themuse-rebrand";
 import { Sandbox } from "./pages/sandbox";
 import { ExploreWork } from "./pages/explore-work";
+import { ArchiveProjects } from "./pages/archive-projects";
 
 function App() {
   return (
@@ -71,6 +72,7 @@ function AppContent() {
       <Routes>
         <Route path="/" element={<Homepage />} />
         <Route path="/projects" element={<Projects />} />
+        <Route path="/archive" element={<ArchiveProjects />} />
         <Route path="/about" element={<About />} />
         <Route path="/videoplayer" element={<VideoPlayer />} />
         <Route path="/warner" element={<Warner />} />

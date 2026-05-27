@@ -11,6 +11,14 @@ type HomepageProjectGridProps = {
   activeFilter: ExploreFilterId;
   compactSpacing?: boolean;
   scrollReveal?: boolean;
+  /** D2 — cleaner card typography and text-only tags (Figma 14566:19875). */
+  cardVariant?: "default" | "clean";
+  /** D3 — dot separators between tags on clean cards. */
+  tagDots?: boolean;
+  /** D3 — wider featured row gap and featured card text spacing. */
+  featuredRowSpacing?: boolean;
+  archiveHref?: string;
+  showArchiveCta?: boolean;
 };
 
 const scrollRevealAttr = (enabled: boolean) =>
@@ -29,6 +37,11 @@ export function HomepageProjectGrid({
   activeFilter,
   compactSpacing = false,
   scrollReveal = false,
+  cardVariant = "default",
+  tagDots = false,
+  featuredRowSpacing = false,
+  archiveHref = "/projects",
+  showArchiveCta = true,
 }: HomepageProjectGridProps) {
   const visibleIds = new Set(
     filterItems(items, activeFilter).map((item) => item.id),
@@ -61,7 +74,11 @@ export function HomepageProjectGrid({
             return (
               <div
                 key={`featured-split-${rowIndex}`}
-                className="flex flex-col gap-4 lg:flex-row lg:items-stretch lg:gap-4"
+                className={
+                  featuredRowSpacing
+                    ? "flex flex-col gap-4 lg:flex-row lg:items-stretch lg:gap-6"
+                    : "flex flex-col gap-4 lg:flex-row lg:items-stretch lg:gap-4"
+                }
               >
                 {featured ? (
                   <div
@@ -72,6 +89,9 @@ export function HomepageProjectGrid({
                       item={featured}
                       imageAspect="featured"
                       imageStretch
+                      variant={cardVariant}
+                      tagDots={tagDots}
+                      featuredSpacing={featuredRowSpacing}
                     />
                   </div>
                 ) : null}
@@ -79,7 +99,11 @@ export function HomepageProjectGrid({
                   <div className="flex w-full flex-col gap-4 lg:w-[485px] lg:shrink-0">
                     {stackItems.map((item) => (
                       <div key={item.id} {...scrollRevealAttr(scrollReveal)}>
-                        <HomepageProjectCard item={item} />
+                        <HomepageProjectCard
+                          item={item}
+                          variant={cardVariant}
+                          tagDots={tagDots}
+                        />
                       </div>
                     ))}
                   </div>
@@ -113,7 +137,11 @@ export function HomepageProjectGrid({
               >
                 {rowItems.map((item) => (
                   <div key={item.id} {...scrollRevealAttr(scrollReveal)}>
-                    <HomepageProjectCard item={item} />
+                    <HomepageProjectCard
+                      item={item}
+                      variant={cardVariant}
+                      tagDots={tagDots}
+                    />
                   </div>
                 ))}
               </div>
@@ -130,13 +158,13 @@ export function HomepageProjectGrid({
         )}
       </div>
 
-      {hasVisible && (
+      {showArchiveCta && hasVisible && (
         <div
           className="mt-12 flex justify-center"
           {...scrollRevealAttr(scrollReveal)}
         >
           <Link
-            to="/projects"
+            to={archiveHref}
             className="rounded-full border-2 border-brand-secondary-100-text px-10 py-2 font-lato text-[18px] leading-[1.4] text-brand-secondary-100-text transition-opacity hover:opacity-80"
           >
             View Archive Projects

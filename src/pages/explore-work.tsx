@@ -11,6 +11,9 @@ import { WorkGridVariantA } from "@/components/explore/WorkGridVariantA";
 import { WorkGridVariantB } from "@/components/explore/WorkGridVariantB";
 import { WorkGridVariantC } from "@/components/explore/WorkGridVariantC";
 import { WorkGridVariantD } from "@/components/explore/WorkGridVariantD";
+import { WorkGridVariantD4 } from "@/components/explore/WorkGridVariantD4";
+import { VARIANT_D3_ROWS } from "@/data/exploreGridLayouts";
+import { getExploreItemsForVariantD3 } from "@/data/exploreVariantD3";
 
 function ActiveVariant({ layout }: { layout: ExploreLayoutId }) {
   switch (layout) {
@@ -24,18 +27,35 @@ function ActiveVariant({ layout }: { layout: ExploreLayoutId }) {
       return (
         <WorkGridVariantD
           showFilters={false}
-          centerSandboxToggle
+          showSandboxToggle={false}
           compactSpacing
           scrollReveal
         />
       );
+    case "d3":
+      return (
+        <WorkGridVariantD
+          showFilters={false}
+          showSandboxToggle={false}
+          compactSpacing
+          scrollReveal
+          rows={VARIANT_D3_ROWS}
+          items={getExploreItemsForVariantD3()}
+          archiveHref="/archive"
+          tagDots
+          featuredRowSpacing
+          cardVariant="clean"
+        />
+      );
+    case "d4":
+      return <WorkGridVariantD4 scrollReveal />;
     default:
       return <WorkGridVariantA />;
   }
 }
 
 function usesCompactHero(layout: ExploreLayoutId): boolean {
-  return layout === "d2";
+  return layout === "d2" || layout === "d3" || layout === "d4";
 }
 
 export function ExploreWork() {
@@ -56,11 +76,11 @@ export function ExploreWork() {
       <div className="flex w-full flex-col items-center">
         <div className="responsive-width w-full border-b border-brand-secondary-10 bg-[#FFF8E7] px-4 py-3 text-center">
           <p className="text-brand-secondary-60 text-sm font-medium">
-            Grid exploration — not production. Homepage at{" "}
+            Grid exploration — production homepage uses D3 at{" "}
             <a href="/" className="underline">
               /
-            </a>{" "}
-            is unchanged.
+            </a>
+            .
           </p>
         </div>
 

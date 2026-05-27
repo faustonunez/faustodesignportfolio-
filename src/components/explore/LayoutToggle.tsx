@@ -1,4 +1,4 @@
-export type ExploreLayoutId = "a" | "b" | "c" | "d1" | "d2";
+export type ExploreLayoutId = "a" | "b" | "c" | "d1" | "d2" | "d3" | "d4";
 
 const LAYOUT_OPTIONS: {
   id: ExploreLayoutId;
@@ -10,6 +10,16 @@ const LAYOUT_OPTIONS: {
   { id: "c", label: "C", hint: "3-column compact grid" },
   { id: "d1", label: "D1", hint: "Featured grid + full-viewport hero" },
   { id: "d2", label: "D2", hint: "Featured grid + compact hero, no filters" },
+  {
+    id: "d3",
+    label: "D3",
+    hint: "Maya featured, 6 projects, dot tags, archive page",
+  },
+  {
+    id: "d4",
+    label: "D4",
+    hint: "Three-row asymmetric grid, featured hero + 3-up + 1.4fr pair",
+  },
 ];
 
 type LayoutToggleProps = {
@@ -55,7 +65,14 @@ export function LayoutToggle({ active, onChange }: LayoutToggleProps) {
 }
 
 export function parseLayoutParam(value: string | null): ExploreLayoutId {
-  if (value === "b" || value === "c" || value === "d1" || value === "d2") {
+  if (
+    value === "b" ||
+    value === "c" ||
+    value === "d1" ||
+    value === "d2" ||
+    value === "d3" ||
+    value === "d4"
+  ) {
     return value;
   }
   // Legacy explore links
