@@ -61,11 +61,12 @@ function AppContent() {
     "/themuse-rebrand",
   ];
   const isDarkMode = darkRoutes.includes(location.pathname);
+  const hideNav = location.pathname === "/design-system";
 
   return (
     <div className={`${isDarkMode ? "dark" : ""} bg-brand-greys-0`}>
       <GoogleAnalytics trackingId={GA_TRACKING_ID} />
-      <Nav onBurgerMenuClick={toggleMenuModal} />
+      {!hideNav && <Nav onBurgerMenuClick={toggleMenuModal} />}
       {isMenuModalOpen && <MenuModal onClose={closeMenuModal} />}
 
       <Routes>
