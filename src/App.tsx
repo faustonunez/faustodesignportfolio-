@@ -6,6 +6,7 @@ import {
   Navigate,
   useLocation,
 } from "react-router-dom";
+import { Agentation } from "agentation";
 
 import { ScrollToTop } from "./components/scrolltotop";
 import { GoogleAnalytics } from "./components/GoogleAnalytics"; // Add this import
@@ -29,6 +30,7 @@ import { TheMuseSearch } from "./pages/themuse-search";
 import { TheMuseRebrand } from "./pages/themuse-rebrand";
 import { Sandbox } from "./pages/sandbox";
 import { ExploreWork } from "./pages/explore-work";
+import { Explore2 } from "./pages/explore2";
 import { ArchiveProjects } from "./pages/archive-projects";
 
 function App() {
@@ -84,10 +86,13 @@ function AppContent() {
         <Route path="/themuse-rebrand" element={<TheMuseRebrand />} />
         <Route path="/sandbox" element={<Sandbox />} />
         <Route path="/explore/work" element={<ExploreWork />} />
+        <Route path="/explore1" element={<ExploreWork />} />
+        <Route path="/explore2" element={<Explore2 />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
       <Footer />
+      {import.meta.env.DEV && <Agentation />}
     </div>
   );
 }
