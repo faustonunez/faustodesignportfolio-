@@ -75,7 +75,7 @@ export function Explore2() {
           </p>
         </div>
 
-        <Hero />
+        <Hero fitViewport={false} />
         <ActiveVariant layout={layout} />
         <Explore2Toggle active={layout} onChange={setLayout} />
       </div>
