@@ -1,3 +1,4 @@
+import { useLayoutEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useSearchParams } from "react-router-dom";
 
@@ -65,8 +66,17 @@ export function Explore2() {
 
   const setLayout = (next: Explore2LayoutId) => {
     setSearchParams({ layout: next }, { replace: true });
-    window.scrollTo({ top: 0, behavior: "instant" });
   };
+
+  // Reset scroll to top whenever the layout variant changes. Runs after the
+  // new layout commits to the DOM. Targets every possible scroll container,
+  // because `overflow-x: hidden` on html/body can make either of them — not
+  // window — the actual scroller.
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [layout]);
 
   return (
     <div id="body" className="w-full flex justify-center">
@@ -89,7 +99,7 @@ export function Explore2() {
           </p>
         </div>
 
-        <Hero fitViewport={layout === "a"} />
+        <Hero key={layout} fitViewport={layout === "a"} />
         <ActiveVariant layout={layout} />
         <Explore2Toggle active={layout} onChange={setLayout} />
       </div>

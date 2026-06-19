@@ -51,6 +51,7 @@ export function Explore2VariantE() {
         showArchiveCta={false}
         transparentBg
         cardBg
+        rowGapClass="gap-4"
       />
     </div>
   );

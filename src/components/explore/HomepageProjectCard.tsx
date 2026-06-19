@@ -1,6 +1,33 @@
 import { Fragment, useState, type ReactNode } from "react";
 import type { ExploreGridItem, ExploreGridSpan } from "@/types/exploreGridItem";
 
+// ── Card background helpers (Variant D / cardBg) ──
+function hexToRgb(hex: string): { r: number; g: number; b: number } {
+  const h = hex.replace("#", "");
+  const full = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  const n = parseInt(full, 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+
+/** Mix a channel toward white (amt>0) or black (amt<0). */
+function shade(hex: string, amt: number): string {
+  const { r, g, b } = hexToRgb(hex);
+  const target = amt >= 0 ? 255 : 0;
+  const a = Math.abs(amt);
+  const mix = (c: number) => Math.round(c + (target - c) * a);
+  return `rgb(${mix(r)}, ${mix(g)}, ${mix(b)})`;
+}
+
+/** Soft diagonal gradient derived from the card's base color. */
+export function cardGradient(hex: string): string {
+  const light = shade(hex, 0.2);
+  return `linear-gradient(155deg, ${light} 0%, ${hex} 100%)`;
+}
+
+/** Tileable fractal-noise texture as an inline SVG data URI. */
+export const NOISE_BG =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
+
 export type HomepageProjectCardLayout =
   | "vertical"
   | "featuredHorizontal"
@@ -24,6 +51,12 @@ type HomepageProjectCardProps = {
   pillTags?: boolean;
   /** Wrap entire card (image + text) in a background container. */
   cardBg?: boolean;
+  /** Tint the image/video container with the item's design-system color. */
+  colorImageBg?: boolean;
+  /** Uniform color for the image/video container, overriding per-item color. */
+  imageBgColor?: string;
+  /** Render clean-variant titles at 24px instead of 18px. */
+  largeTitles?: boolean;
 };
 
 function imageAspectClass(aspect: ExploreGridSpan, imageStretch: boolean): string {
@@ -44,6 +77,7 @@ type CardMetaProps = {
   featuredTitle?: boolean;
   pillTags?: boolean;
   useH5?: boolean;
+  largeTitles?: boolean;
 };
 
 const D4_CARD_SHELL =
@@ -102,6 +136,7 @@ function CardMeta({
   featuredTitle = false,
   pillTags = false,
   useH5 = false,
+  largeTitles = false,
 }: CardMetaProps) {
   const TitleTag = useH5 ? "h5" : "h3";
   return (
@@ -123,7 +158,7 @@ function CardMeta({
               : featuredTitle
                 ? "font-acumin text-[24px] font-black leading-none tracking-[0.01em] text-brand-secondary-100-text group-hover:underline"
                 : isClean
-                  ? "font-lato text-lg font-medium leading-none tracking-[0.01em] text-brand-secondary-100-text group-hover:underline"
+                  ? `font-lato ${largeTitles ? "text-[24px]" : "text-lg"} font-medium leading-none tracking-[0.01em] text-brand-secondary-100-text group-hover:underline`
                   : "font-acumin text-[24px] font-black leading-none tracking-[0.01em] text-brand-secondary-100-text group-hover:underline"
           }
         >
@@ -228,6 +263,9 @@ export function HomepageProjectCard({
   layout = "vertical",
   pillTags = false,
   cardBg = false,
+  colorImageBg = false,
+  imageBgColor,
+  largeTitles = false,
 }: HomepageProjectCardProps) {
   const {
     company,
@@ -268,6 +306,7 @@ export function HomepageProjectCard({
       featuredTitle={false}
       pillTags={pillTags}
       useH5={cardBg}
+      largeTitles={largeTitles}
     />
   );
 
@@ -329,9 +368,11 @@ export function HomepageProjectCard({
       </article>
     );
   } else {
+    const useColorBg = colorImageBg && !cardBg;
     const imageDiv = (
       <div
-        className={`relative w-full overflow-hidden ${cardBg ? "flex-1 min-h-[400px]" : "rounded-lg bg-brand-secondary-10 " + imageAspectClass(effectiveAspect, imageStretch)}`}
+        className={`relative w-full overflow-hidden ${cardBg ? "flex-1 min-h-[400px]" : `rounded-lg ${useColorBg ? "" : "bg-brand-secondary-10 "}${imageAspectClass(effectiveAspect, imageStretch)}`}`}
+        style={useColorBg ? { backgroundColor: imageBgColor ?? item.cardBgColor ?? "#FBF3EE" } : undefined}
       >
         {showVideo ? (
           <video
@@ -369,13 +410,20 @@ export function HomepageProjectCard({
       <article
         className={
           cardBg
-            ? "group flex h-full w-full flex-col overflow-hidden rounded-lg"
+            ? "group relative isolate flex h-full w-full flex-col overflow-hidden rounded-lg"
             : imageStretch
               ? "group flex w-full flex-col overflow-hidden lg:h-full lg:min-h-0 lg:flex-1"
               : "group flex w-full flex-col overflow-hidden"
         }
-        style={cardBg ? { backgroundColor: item.cardBgColor ?? "#FBF3EE" } : undefined}
+        style={cardBg ? { background: cardGradient(item.cardBgColor ?? "#FBF3EE") } : undefined}
       >
+        {cardBg && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -z-[1] opacity-[0.18] mix-blend-soft-light"
+            style={{ backgroundImage: NOISE_BG, backgroundSize: "180px 180px" }}
+          />
+        )}
         {imageDiv}
         {textDiv}
       </article>

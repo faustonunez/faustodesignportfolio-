@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { itemMatchesFilter } from "@/data/exploreFilters";
 import type { ExploreFilterId, ExploreGridItem, ExploreGridRow } from "@/types/exploreGridItem";
 
-import { HomepageProjectCard } from "./HomepageProjectCard";
+import { HomepageProjectCard, cardGradient, NOISE_BG } from "./HomepageProjectCard";
 
 type HomepageProjectGridProps = {
   rows: ExploreGridRow[];
@@ -20,6 +20,11 @@ type HomepageProjectGridProps = {
   archiveHref?: string;
   showArchiveCta?: boolean;
   cardBg?: boolean;
+  colorImageBg?: boolean;
+  imageBgColor?: string;
+  /** Tailwind gap class for spacing between rows (default gap-12). */
+  rowGapClass?: string;
+  largeTitles?: boolean;
 };
 
 const scrollRevealAttr = (enabled: boolean) =>
@@ -59,6 +64,10 @@ export function HomepageProjectGrid({
   archiveHref = "/projects",
   showArchiveCta = true,
   cardBg = false,
+  colorImageBg = false,
+  imageBgColor,
+  rowGapClass = "gap-12",
+  largeTitles = false,
 }: HomepageProjectGridProps) {
   const visibleIds = new Set(
     filterItems(items, activeFilter).map((item) => item.id),
@@ -76,7 +85,7 @@ export function HomepageProjectGrid({
       }
       style={{ scrollMarginTop: "150px" }}
     >
-      <div className="flex w-full max-w-[1600px] flex-col gap-12">
+      <div className={`flex w-full max-w-[1600px] flex-col ${rowGapClass}`}>
         {rows.map((row, rowIndex) => {
           if (row.type === "featured-split") {
             const featured = visibleIds.has(row.featuredId)
@@ -100,6 +109,9 @@ export function HomepageProjectGrid({
                   variant={cardVariant}
                   tagDots={tagDots}
                   featuredSpacing={featuredRowSpacing}
+                  colorImageBg={colorImageBg}
+                  imageBgColor={imageBgColor}
+                  largeTitles={largeTitles}
                 />
               </div>
             ) : null;
@@ -112,6 +124,9 @@ export function HomepageProjectGrid({
                       item={item}
                       variant={cardVariant}
                       tagDots={tagDots}
+                      colorImageBg={colorImageBg}
+                      imageBgColor={imageBgColor}
+                      largeTitles={largeTitles}
                     />
                   </div>
                 ))}
@@ -162,6 +177,7 @@ export function HomepageProjectGrid({
                         variant={cardVariant}
                         tagDots={tagDots}
                         cardBg={cardBg}
+                        largeTitles={largeTitles}
                       />
                     </div>
                   ))}
@@ -188,6 +204,7 @@ export function HomepageProjectGrid({
                       variant={cardVariant}
                       tagDots={tagDots}
                       cardBg={cardBg}
+                      largeTitles={largeTitles}
                     />
                   </div>
                 ))}
@@ -203,9 +220,20 @@ export function HomepageProjectGrid({
               <a
                 key={`hero-split-${rowIndex}`}
                 href={item.link}
-                className="group flex flex-col overflow-hidden rounded-lg bg-brand-primary-20 lg:flex-row lg:items-stretch"
+                className={[
+                  "group flex flex-col overflow-hidden rounded-lg lg:flex-row lg:items-stretch",
+                  cardBg ? "relative isolate" : "bg-brand-primary-20",
+                ].join(" ")}
+                style={cardBg ? { background: cardGradient(item.cardBgColor ?? "#FBF3EE") } : undefined}
                 {...scrollRevealAttr(scrollReveal)}
               >
+                {cardBg && (
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 -z-[1] opacity-[0.18] mix-blend-soft-light"
+                    style={{ backgroundImage: NOISE_BG, backgroundSize: "180px 180px" }}
+                  />
+                )}
                 {/* Image side — padded, natural aspect ratio preserved */}
                 <div className="flex-[3] p-6 lg:py-10 lg:pl-10 lg:pr-6">
                   <div className="overflow-hidden rounded-lg">
@@ -262,12 +290,12 @@ export function HomepageProjectGrid({
               >
                 {left && (
                   <div className="flex-[5]" {...scrollRevealAttr(scrollReveal)}>
-                    <HomepageProjectCard item={left} variant={cardVariant} tagDots={tagDots} cardBg={cardBg} />
+                    <HomepageProjectCard item={left} variant={cardVariant} tagDots={tagDots} cardBg={cardBg} largeTitles={largeTitles} />
                   </div>
                 )}
                 {right && (
                   <div className="flex-[7]" {...scrollRevealAttr(scrollReveal)}>
-                    <HomepageProjectCard item={right} variant={cardVariant} tagDots={tagDots} cardBg={cardBg} />
+                    <HomepageProjectCard item={right} variant={cardVariant} tagDots={tagDots} cardBg={cardBg} largeTitles={largeTitles} />
                   </div>
                 )}
               </div>

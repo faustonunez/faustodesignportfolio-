@@ -44,6 +44,10 @@ type WorkGridVariantDProps = {
   cardVariant?: "default" | "clean";
   transparentBg?: boolean;
   cardBg?: boolean;
+  colorImageBg?: boolean;
+  imageBgColor?: string;
+  rowGapClass?: string;
+  largeTitles?: boolean;
 };
 
 /** Figma Sections (node 14538:11015) — featured + stack row, 3-col row, archive CTA. */
@@ -62,6 +66,10 @@ export function WorkGridVariantD({
   cardVariant: cardVariantProp,
   transparentBg = false,
   cardBg = false,
+  colorImageBg = false,
+  imageBgColor,
+  rowGapClass,
+  largeTitles = false,
 }: WorkGridVariantDProps) {
   const [contentMode, setContentMode] = useState<ExploreContentMode>("work");
   const [activeFilter, setActiveFilter] = useState<ExploreFilterId>("featured");
@@ -140,6 +148,10 @@ export function WorkGridVariantD({
             archiveHref={archiveHref}
             showArchiveCta={showArchiveCta}
             cardBg={cardBg}
+            colorImageBg={colorImageBg}
+            imageBgColor={imageBgColor}
+            rowGapClass={rowGapClass}
+            largeTitles={largeTitles}
           />
         </div>
       </div>

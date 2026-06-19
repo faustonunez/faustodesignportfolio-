@@ -1,10 +1,10 @@
 import WBVideoPlayerImg from "../assets/images/homepage/wb-videoplayer-img.png";
 import WarnerArchiveImg from "../assets/images/homepage/warnerarchive-img.png";
-import BuildbookImg from "../assets/images/homepage/buildbook-img.png";
+import BuildbookImg from "../assets/images/homepage/Buildbook.png";
 import CloudEstateImg from "../assets/images/homepage/cloudestate-img.png";
 import TheMuseJpdImg from "../assets/images/homepage/themuse-jdp.png";
 import TheMuseMayaImg from "../assets/images/homepage/themuse-maya.png";
-import TheMuseRebrandHeroImg from "../assets/images/homepage/TM-Rebrand-cover-Img.png";
+import TheMuseRebrandHeroImg from "../assets/images/homepage/cc-tm-branding-system.png";
 import type { HorizontalCardProps } from "../components/cards";
 
 export type ProjectCardConfig = HorizontalCardProps & {
@@ -53,7 +53,7 @@ export const PROJECT_CARDS: ProjectCardConfig[] = [
     badges: ["Branding", "UX", "UI", "Design System"],
     circleColor: "#EDEEF5",
     link: "/themuse-rebrand",
-    imageClassName: "shadow-[0px_8px_19px_0px_rgba(0,0,0,0.10)]",
+    imageClassName: "",
     showOnProjects: false,
   },
   {

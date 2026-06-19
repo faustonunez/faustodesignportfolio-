@@ -53,6 +53,9 @@ export function Explore2VariantD() {
         items={items}
         showArchiveCta={false}
         transparentBg
+        colorImageBg
+        imageBgColor="#CFDCE5"
+        largeTitles
       />
     </div>
   );

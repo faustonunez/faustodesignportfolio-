@@ -60,16 +60,17 @@ const FIGMA_OVERRIDES: Record<
     title: "Rethinking Content Discovery Through AI",
     badges: ["AI-Powered", "Branding", "0→1"],
     video: MayaVideo,
+    cardBgColor: "#CFDCE5", // cool blue-grey — brand-secondary-10
   },
   jdp: {
     badges: ["User Research", "B2C", "Usability Testing"],
-    cardBgColor: "#EDEEF5", // lavender — brand-tertiary-20
+    cardBgColor: "#F7E2D2", // warm peach — brand-primary-30
   },
   rebrand: {
     title: "The Muse’s Rebranding and evolving Design System",
     badges: ["Design System", "Branding", "Marketplace"],
     imageAspect: "full",
-    cardBgColor: "#F7E2D2", // peach — brand-primary-30
+    cardBgColor: "#EDEEF5", // cool lavender — brand-tertiary-20
   },
   search: {
     company: "The Muse",
@@ -80,20 +81,20 @@ const FIGMA_OVERRIDES: Record<
     company: "Cloudestate",
     badges: ["SaaS", "Design System", "B2B", "0→1"],
     video: CloudestateVideo,
-    cardBgColor: "#EDEEF5", // lavender — brand-tertiary-20
+    cardBgColor: "#F7E2D2", // warm peach — brand-primary-30
   },
   buildbook: {
     company: "Buildbook",
     title: "New approach to construction management",
     badges: ["Mobile", "B2B2C", "Design System", "0→1"],
-    cardBgColor: "#CFDCE5", // light blue — brand-secondary-10
+    cardBgColor: "#FBF3EE", // warm beige — brand-primary-20
   },
   videoplayer: {
     company: "Warner bros.",
     title: "Designing an adaptable video player",
     badges: ["Design System", "User Research", "Media & Entertainment"],
     video: VideoPlayerVideo,
-    cardBgColor: "#FBF3EE", // warm beige — brand-primary-20
+    cardBgColor: "#CFDCE5", // cool blue-grey — brand-secondary-10
   },
   warner: {
     company: "Warner bros.",
