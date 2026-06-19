@@ -6,8 +6,6 @@ import {
   Navigate,
   useLocation,
 } from "react-router-dom";
-import { Agentation } from "agentation";
-
 import { ScrollToTop } from "./components/scrolltotop";
 import { GoogleAnalytics } from "./components/GoogleAnalytics"; // Add this import
 
@@ -64,7 +62,6 @@ function AppContent() {
       </Routes>
 
       <Footer />
-      {import.meta.env.DEV && <Agentation />}
     </div>
   );
 }
