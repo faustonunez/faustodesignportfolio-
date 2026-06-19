@@ -17,21 +17,7 @@ import { Footer } from "./components/footer";
 import { MenuModal } from "./components/menu-modal";
 
 // Page Components
-import { Homepage } from "./pages/homepage";
-import { Projects } from "./pages/projects";
-import { About } from "./pages/about";
-import { VideoPlayer } from "./pages/videoplayer";
-import { Warner } from "./pages/warner";
-import { Buildbook } from "./pages/buildbook";
-import { CloudEstate } from "./pages/cloudestate";
-import { TheMuseJDP } from "./pages/themuse-JDP";
-import { TheMuseMaya } from "./pages/themuse-Maya";
-import { TheMuseSearch } from "./pages/themuse-search";
-import { TheMuseRebrand } from "./pages/themuse-rebrand";
-import { Sandbox } from "./pages/sandbox";
 import { Explore2 } from "./pages/explore2";
-import { AllProjects } from "./pages/all-projects";
-import { DesignSystem } from "./pages/design-system";
 
 function App() {
   return (
@@ -73,21 +59,7 @@ function AppContent() {
       {isMenuModalOpen && <MenuModal onClose={closeMenuModal} />}
 
       <Routes>
-        <Route path="/" element={<Homepage />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/videoplayer" element={<VideoPlayer />} />
-        <Route path="/warner" element={<Warner />} />
-        <Route path="/buildbook" element={<Buildbook />} />
-        <Route path="/cloudestate" element={<CloudEstate />} />
-        <Route path="/themuse-JDP" element={<TheMuseJDP />} />
-        <Route path="/themuse-Maya" element={<TheMuseMaya />} />
-        <Route path="/themuse-search" element={<TheMuseSearch />} />
-        <Route path="/themuse-rebrand" element={<TheMuseRebrand />} />
-        <Route path="/sandbox" element={<Sandbox />} />
-        <Route path="/explore2" element={<Explore2 />} />
-        <Route path="/all-projects" element={<AllProjects />} />
-        <Route path="/design-system" element={<DesignSystem />} />
+        <Route path="/" element={<Explore2 />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
