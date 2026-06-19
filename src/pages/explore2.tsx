@@ -65,6 +65,7 @@ export function Explore2() {
 
   const setLayout = (next: Explore2LayoutId) => {
     setSearchParams({ layout: next }, { replace: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   return (
