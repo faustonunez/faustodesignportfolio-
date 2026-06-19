@@ -4,16 +4,22 @@ import { useSearchParams } from "react-router-dom";
 import { Hero } from "@/components/Hero";
 import { WorkGridVariantA } from "@/components/explore/WorkGridVariantA";
 import { Explore2VariantB } from "@/components/explore/Explore2VariantB";
+import { Explore2VariantD } from "@/components/explore/Explore2VariantD";
+import { Explore2VariantE } from "@/components/explore/Explore2VariantE";
 
-type Explore2LayoutId = "a" | "b";
+type Explore2LayoutId = "a" | "b" | "c" | "d";
 
 function parseLayout(value: string | null): Explore2LayoutId {
   if (value === "b") return "b";
+  if (value === "c") return "c";
+  if (value === "d") return "d";
   return "a";
 }
 
 function ActiveVariant({ layout }: { layout: Explore2LayoutId }) {
   if (layout === "b") return <Explore2VariantB />;
+  if (layout === "c") return <Explore2VariantD />;  // old D → new C
+  if (layout === "d") return <Explore2VariantE />;  // old E → new D
   return <WorkGridVariantA />;
 }
 
@@ -31,7 +37,7 @@ function Explore2Toggle({
         role="tablist"
         aria-label="Work grid layout variant"
       >
-        {(["a", "b"] as Explore2LayoutId[]).map((id) => (
+        {(["a", "b", "c", "d"] as Explore2LayoutId[]).map((id) => (
           <button
             key={id}
             type="button"
@@ -68,14 +74,21 @@ export function Explore2() {
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
-      <div className="flex w-full flex-col items-center">
+      <div
+        className="flex w-full flex-col items-center"
+        style={
+          layout !== "a"
+            ? { background: "linear-gradient(to bottom, #FBF3EE 0px, #FBF3EE 900px, #ffffff 1400px)" }
+            : undefined
+        }
+      >
         <div className="responsive-width w-full border-b border-brand-secondary-10 bg-[#FFF8E7] px-4 py-3 text-center">
           <p className="text-brand-secondary-60 text-sm font-medium">
             Explore 2 — A is current design, B is your sandbox.
           </p>
         </div>
 
-        <Hero fitViewport={false} />
+        <Hero fitViewport={layout === "a"} />
         <ActiveVariant layout={layout} />
         <Explore2Toggle active={layout} onChange={setLayout} />
       </div>

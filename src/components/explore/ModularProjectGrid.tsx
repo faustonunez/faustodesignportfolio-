@@ -8,6 +8,7 @@ type ModularProjectGridProps = {
   activeFilter: ExploreFilterId;
   /** Figma Variant C (node 14551:17782) — row gaps and compact cards. */
   variant?: "default" | "c";
+  scrollReveal?: boolean;
 };
 
 function filterItems(
@@ -29,6 +30,7 @@ export function ModularProjectGrid({
   items,
   activeFilter,
   variant = "default",
+  scrollReveal = false,
 }: ModularProjectGridProps) {
   const visibleIds = new Set(
     filterItems(items, activeFilter).map((item) => item.id),
@@ -36,6 +38,8 @@ export function ModularProjectGrid({
   const itemsById = new Map(items.map((item) => [item.id, item]));
   const isVariantC = variant === "c";
   const density = isVariantC ? "compact" : "default";
+
+  let cardIndex = 0;
 
   return (
     <div
@@ -53,6 +57,7 @@ export function ModularProjectGrid({
             ? "flex w-full max-w-[1600px] flex-col gap-12"
             : "flex w-full max-w-[1600px] flex-col gap-12"
         }
+        style={scrollReveal ? { perspective: "1200px" } : undefined}
       >
         {rows.map((row, rowIndex) => {
           if (row.type === "full") {
@@ -65,6 +70,9 @@ export function ModularProjectGrid({
                   item={item}
                   span="full"
                   density={density}
+                  scrollReveal={scrollReveal}
+                  cardIndex={cardIndex++}
+                  
                 />
               </div>
             );
@@ -99,6 +107,9 @@ export function ModularProjectGrid({
                     item={item}
                     span={span}
                     density={density}
+                    scrollReveal={scrollReveal}
+                    cardIndex={cardIndex++}
+                    
                   />
                 ))}
               </div>
@@ -124,6 +135,9 @@ export function ModularProjectGrid({
                   item={item}
                   span="half"
                   density={density}
+                  scrollReveal={scrollReveal}
+                  cardIndex={cardIndex++}
+                  
                 />
               ))}
             </div>

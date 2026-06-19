@@ -18,10 +18,17 @@ export function ComponentsSection() {
 
       <div className="flex flex-col gap-12">
         <ComponentShowcase
-          title="Button"
-          description="src/components/button.tsx — used in nav resume CTA."
+          title="Button — Primary"
+          description="src/components/button.tsx — solid black, used in nav resume CTA."
         >
-          <Button label="Resume" onClick={() => {}} />
+          <Button label="Resume" onClick={() => {}} variant="primary" />
+        </ComponentShowcase>
+
+        <ComponentShowcase
+          title="Button — Secondary"
+          description="src/components/button.tsx — outlined, same dimensions as primary. Hover fills solid dark."
+        >
+          <Button label="View all projects" onClick={() => {}} variant="secondary" />
         </ComponentShowcase>
 
         <ComponentShowcase

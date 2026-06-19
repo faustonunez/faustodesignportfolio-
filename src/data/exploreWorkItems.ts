@@ -1,4 +1,7 @@
 import TheMuseSearchHeroImg from "@/assets/images/search/themuse-search-hero.png";
+import MayaVideo from "@/assets/images/homepage/cc-maya-prototype.mp4";
+import CloudestateVideo from "@/assets/images/homepage/cc-ce-asset-manager-prototype-trim.mp4";
+import VideoPlayerVideo from "@/assets/images/homepage/cc-video-player-mvp.mp4";
 import { getCardsForHomepage } from "@/data/projectCards";
 import type { ExploreFilterId, ExploreGridItem } from "@/types/exploreGridItem";
 
@@ -51,19 +54,22 @@ function tagsFromBadges(
 /** Figma copy overrides for Frame159 (node 14551:17518). */
 const FIGMA_OVERRIDES: Record<
   string,
-  Partial<Pick<ExploreGridItem, "company" | "title" | "badges" | "imageAspect">>
+  Partial<Pick<ExploreGridItem, "company" | "title" | "badges" | "imageAspect" | "video" | "cardBgColor">>
 > = {
   maya: {
     title: "Rethinking Content Discovery Through AI",
     badges: ["AI-Powered", "Branding", "0→1"],
+    video: MayaVideo,
   },
   jdp: {
     badges: ["User Research", "B2C", "Usability Testing"],
+    cardBgColor: "#EDEEF5", // lavender — brand-tertiary-20
   },
   rebrand: {
     title: "The Muse’s Rebranding and evolving Design System",
     badges: ["Design System", "Branding", "Marketplace"],
     imageAspect: "full",
+    cardBgColor: "#F7E2D2", // peach — brand-primary-30
   },
   search: {
     company: "The Muse",
@@ -73,16 +79,21 @@ const FIGMA_OVERRIDES: Record<
   cloudestate: {
     company: "Cloudestate",
     badges: ["SaaS", "Design System", "B2B", "0→1"],
+    video: CloudestateVideo,
+    cardBgColor: "#EDEEF5", // lavender — brand-tertiary-20
   },
   buildbook: {
     company: "Buildbook",
     title: "New approach to construction management",
     badges: ["Mobile", "B2B2C", "Design System", "0→1"],
+    cardBgColor: "#CFDCE5", // light blue — brand-secondary-10
   },
   videoplayer: {
     company: "Warner bros.",
     title: "Designing an adaptable video player",
     badges: ["Design System", "User Research", "Media & Entertainment"],
+    video: VideoPlayerVideo,
+    cardBgColor: "#FBF3EE", // warm beige — brand-primary-20
   },
   warner: {
     company: "Warner bros.",
@@ -103,11 +114,13 @@ function cardToExploreItem(
     company,
     title: overrides.title ?? card.title,
     image: card.image,
+    video: overrides.video,
     link: card.link ?? "#",
     badges,
     filterTags: tagsFromBadges(badges, company),
     imageClassName: card.imageClassName,
     imageAspect: overrides.imageAspect,
+    cardBgColor: overrides.cardBgColor,
   };
 }
 

@@ -42,6 +42,8 @@ type WorkGridVariantDProps = {
   /** D3 — featured Maya row spacing. */
   featuredRowSpacing?: boolean;
   cardVariant?: "default" | "clean";
+  transparentBg?: boolean;
+  cardBg?: boolean;
 };
 
 /** Figma Sections (node 14538:11015) — featured + stack row, 3-col row, archive CTA. */
@@ -58,6 +60,8 @@ export function WorkGridVariantD({
   tagDots = false,
   featuredRowSpacing = false,
   cardVariant: cardVariantProp,
+  transparentBg = false,
+  cardBg = false,
 }: WorkGridVariantDProps) {
   const [contentMode, setContentMode] = useState<ExploreContentMode>("work");
   const [activeFilter, setActiveFilter] = useState<ExploreFilterId>("featured");
@@ -89,7 +93,7 @@ export function WorkGridVariantD({
   const showToolbar = showSandboxToggle || showFilters;
 
   return (
-    <section className="w-full bg-brand-primary-20">
+    <section className={transparentBg ? "w-full" : "w-full bg-brand-primary-20"}>
       <div className="flex w-full justify-center px-5 md:px-20">
         <div
           ref={scrollReveal ? scrollRootRef : undefined}
@@ -135,6 +139,7 @@ export function WorkGridVariantD({
             featuredRowSpacing={featuredRowSpacing}
             archiveHref={archiveHref}
             showArchiveCta={showArchiveCta}
+            cardBg={cardBg}
           />
         </div>
       </div>

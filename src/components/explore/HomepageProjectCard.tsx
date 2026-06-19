@@ -22,6 +22,8 @@ type HomepageProjectCardProps = {
   layout?: HomepageProjectCardLayout;
   /** Force pill style tags (used by D4 for consistency). */
   pillTags?: boolean;
+  /** Wrap entire card (image + text) in a background container. */
+  cardBg?: boolean;
 };
 
 function imageAspectClass(aspect: ExploreGridSpan, imageStretch: boolean): string {
@@ -41,6 +43,7 @@ type CardMetaProps = {
   tagDots: boolean;
   featuredTitle?: boolean;
   pillTags?: boolean;
+  useH5?: boolean;
 };
 
 const D4_CARD_SHELL =
@@ -98,7 +101,9 @@ function CardMeta({
   tagDots,
   featuredTitle = false,
   pillTags = false,
+  useH5 = false,
 }: CardMetaProps) {
+  const TitleTag = useH5 ? "h5" : "h3";
   return (
     <>
       <div className="flex flex-col gap-2">
@@ -111,17 +116,19 @@ function CardMeta({
         >
           {company}
         </p>
-        <h3
+        <TitleTag
           className={
-            featuredTitle
-              ? "font-acumin text-[24px] font-black leading-none tracking-[0.01em] text-brand-secondary-100-text group-hover:underline"
-              : isClean
-                ? "font-lato text-lg font-medium leading-none tracking-[0.01em] text-brand-secondary-100-text group-hover:underline"
-                : "font-acumin text-[24px] font-black leading-none tracking-[0.01em] text-brand-secondary-100-text group-hover:underline"
+            useH5
+              ? "text-brand-secondary-100-text group-hover:opacity-70"
+              : featuredTitle
+                ? "font-acumin text-[24px] font-black leading-none tracking-[0.01em] text-brand-secondary-100-text group-hover:underline"
+                : isClean
+                  ? "font-lato text-lg font-medium leading-none tracking-[0.01em] text-brand-secondary-100-text group-hover:underline"
+                  : "font-acumin text-[24px] font-black leading-none tracking-[0.01em] text-brand-secondary-100-text group-hover:underline"
           }
         >
           {title}
-        </h3>
+        </TitleTag>
       </div>
 
       {badges.length > 0 && (
@@ -220,6 +227,7 @@ export function HomepageProjectCard({
   featuredSpacing = false,
   layout = "vertical",
   pillTags = false,
+  cardBg = false,
 }: HomepageProjectCardProps) {
   const {
     company,
@@ -259,6 +267,7 @@ export function HomepageProjectCard({
       tagDots={tagDots}
       featuredTitle={false}
       pillTags={pillTags}
+      useH5={cardBg}
     />
   );
 
@@ -320,45 +329,55 @@ export function HomepageProjectCard({
       </article>
     );
   } else {
+    const imageDiv = (
+      <div
+        className={`relative w-full overflow-hidden ${cardBg ? "flex-1 min-h-[400px]" : "rounded-lg bg-brand-secondary-10 " + imageAspectClass(effectiveAspect, imageStretch)}`}
+      >
+        {showVideo ? (
+          <video
+            src={video}
+            autoPlay
+            loop
+            muted
+            playsInline
+            onError={() => setVideoError(true)}
+            className="absolute inset-0 h-full w-full object-contain p-6 md:p-8"
+          />
+        ) : image ? (
+          <img
+            src={image}
+            alt={title}
+            className={`absolute inset-0 m-auto max-h-[88%] max-w-[92%] object-contain ${imageClassName ?? ""}`}
+          />
+        ) : null}
+      </div>
+    );
+
+    const textDiv = (
+      <div
+        className={[
+          "flex shrink-0 flex-col",
+          cardBg ? "gap-3 p-6" : `pr-8 ${featuredSpacing && imageStretch ? "pt-8" : "pt-6"}`,
+          !isClean && !cardBg ? "gap-4" : "",
+        ].join(" ")}
+      >
+        {meta}
+      </div>
+    );
+
     body = (
       <article
         className={
-          imageStretch
-            ? "group flex w-full flex-col overflow-hidden lg:h-full lg:min-h-0 lg:flex-1"
-            : "group flex w-full flex-col overflow-hidden"
+          cardBg
+            ? "group flex h-full w-full flex-col overflow-hidden rounded-lg"
+            : imageStretch
+              ? "group flex w-full flex-col overflow-hidden lg:h-full lg:min-h-0 lg:flex-1"
+              : "group flex w-full flex-col overflow-hidden"
         }
+        style={cardBg ? { backgroundColor: item.cardBgColor ?? "#FBF3EE" } : undefined}
       >
-        <div
-          className={`relative w-full overflow-hidden rounded-lg bg-brand-secondary-10 ${imageAspectClass(effectiveAspect, imageStretch)}`}
-        >
-          {showVideo ? (
-            <video
-              src={video}
-              autoPlay
-              loop
-              muted
-              playsInline
-              onError={() => setVideoError(true)}
-              className="absolute inset-0 h-full w-full object-contain p-6 md:p-8"
-            />
-          ) : image ? (
-            <img
-              src={image}
-              alt={title}
-              className={`absolute inset-0 m-auto max-h-[88%] max-w-[92%] object-contain ${imageClassName ?? ""}`}
-            />
-          ) : null}
-        </div>
-
-        <div
-          className={[
-            "flex shrink-0 flex-col pr-8",
-            featuredSpacing && imageStretch ? "pt-8" : "pt-6",
-            !isClean ? "gap-4" : "",
-          ].join(" ")}
-        >
-          {meta}
-        </div>
+        {imageDiv}
+        {textDiv}
       </article>
     );
   }

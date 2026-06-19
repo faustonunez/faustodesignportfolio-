@@ -193,3 +193,42 @@ html,
 body {
   overflow-x: hidden;
 }
+
+/* ── Modular card hover: arrow + title ── */
+.group:hover .card-arrow {
+  transform: translateX(0) !important;
+  opacity: 1 !important;
+}
+.group:hover .card-meta-title h5 {
+  transform: translateX(2px);
+}
+
+/* ── Modular card scroll-reveal (fires once) ── */
+.card-reveal {
+  opacity: 0;
+  transform: scale(0.82) rotateX(10deg);
+  transform-origin: center bottom;
+  transition: opacity 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+.card-reveal.is-revealed {
+  opacity: 1;
+  transform: scale(1) rotateX(0deg);
+}
+.card-reveal .card-meta-tags,
+.card-reveal .card-meta-title {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.card-reveal.is-revealed .card-meta-tags {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.45s;
+}
+.card-reveal.is-revealed .card-meta-title {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.55s;
+}
