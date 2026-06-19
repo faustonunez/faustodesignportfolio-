@@ -152,7 +152,7 @@ export function ModularProjectCard({
             {badges.map((badge) => (
               <span
                 key={badge}
-                className="rounded-full border border-brand-secondary-10 px-3 py-1 text-sm text-brand-secondary-40"
+                className="rounded-full border border-brand-secondary-10 px-3 py-1 font-lato text-base text-brand-secondary-40"
               >
                 {badge}
               </span>
