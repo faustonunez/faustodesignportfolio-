@@ -50,6 +50,7 @@ export function useExploreScrollReveal(enabled: boolean, deps: unknown[] = []) {
           ease: "power2.out",
           scrollTrigger: {
             trigger: el,
+            scroller: document.body,
             start: "top 88%",
             toggleActions: "play none none none",
             once: true,
