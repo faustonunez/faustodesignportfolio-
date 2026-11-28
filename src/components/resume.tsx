@@ -76,7 +76,7 @@ export function Resume() {
               <ResumeTextBlock
                 title="Momentoos"
                 smallText="Founder and Principal Product Designer"
-                date="12/2017 - Present"
+                date="12/2017 - 12/2025"
                 description={
                   <>
                     Founder and principal product designer for design studio
