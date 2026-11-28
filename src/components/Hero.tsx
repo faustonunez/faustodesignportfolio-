@@ -237,8 +237,8 @@ export function Hero() {
             <br />
             <h5 className="w-full">
               {" "}
-              Currently at Momentoos, previously at The Muse and Warner Bros.
-              Digital Labs.
+              Currently at Versant Media, CNBC.com. Previously at The Muse,
+              Momentoos, and Warner Bros. Digital Labs.
             </h5>
           </div>
           <div className="lg:w-1/2 w-full flex justify-center  lg:justify-end">

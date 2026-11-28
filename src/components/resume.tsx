@@ -21,6 +21,59 @@ export function Resume() {
 
               {/* Momentoos */}
               <ResumeTextBlock
+                title="Versant Media, CNBC.com"
+                smallText="Senior Product Designer"
+                date="07/2026 - Present"
+                description={
+                  <>
+                    Founder and principal product designer for design studio
+                    focusing on product strategy and UX/UI. Led selective
+                    product{" "}
+                    <strong> design engagements for 12+ companies </strong>{" "}
+                    across marketplace, e-commerce, fintech, and construction
+                    tech, working on both early-stage initiatives and
+                    established platforms. Delivered foundational design
+                    systems, user research, and conversion-focused improvements
+                    that enabled clients to launch, fundraise, and scale.
+                  </>
+                }
+                showList={true}
+                listItems={[
+                  {
+                    title: "AppliedLabs.io:",
+                    text: (
+                      <>
+                        A technology-based agency, where I led the
+                        conceptualization and design of multiple SaaS and
+                        eCommerce products.
+                      </>
+                    ),
+                  },
+                  {
+                    title: "CloudEstate:",
+                    text: (
+                      <>
+                        Led design for one of the first asset management
+                        applications, launching a beta MVP and creating a design
+                        system used for investor demos and client pitches.
+                      </>
+                    ),
+                  },
+                  {
+                    title: "Buildbook.io:",
+                    text: (
+                      <>
+                        Advanced the mobile native app visual language and
+                        expanded on the various Buildbook’s user flows.
+                        Established a foundational design system for their first
+                        mobile app launch.
+                      </>
+                    ),
+                  },
+                ]}
+              />
+
+              <ResumeTextBlock
                 title="Momentoos"
                 smallText="Founder and Principal Product Designer"
                 date="12/2017 - Present"

@@ -113,8 +113,8 @@ export function About() {
                 AI-Powered products.
               </h5>
               <h5 className=" mb-6">
-                I'm currently working at my own design studio Momentoos,
-                previously at The Muse and Warner Bros. Digital Labs.
+                I'm currently at Versant Media, CNBC.com. Previously at The
+                Muse, Momentoos, and Warner Bros. Digital Labs.
               </h5>
               <h5 className=" mb-6">
                 When I'm not at my desk, I love taking my Nikon F3 film camera
