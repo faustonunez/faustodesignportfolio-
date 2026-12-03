@@ -6,6 +6,7 @@ import {
   Navigate,
   useLocation,
 } from "react-router-dom";
+import { Agentation } from "agentation";
 
 import { ScrollToTop } from "./components/scrolltotop";
 import { GoogleAnalytics } from "./components/GoogleAnalytics"; // Add this import
@@ -28,6 +29,10 @@ import { TheMuseMaya } from "./pages/themuse-Maya";
 import { TheMuseSearch } from "./pages/themuse-search";
 import { TheMuseRebrand } from "./pages/themuse-rebrand";
 import { Sandbox } from "./pages/sandbox";
+import { ExploreWork } from "./pages/explore-work";
+import { Explore2 } from "./pages/explore2";
+import { ArchiveProjects } from "./pages/archive-projects";
+import { AllProjects } from "./pages/all-projects";
 import { DesignSystem } from "./pages/design-system";
 
 function App() {
@@ -72,6 +77,7 @@ function AppContent() {
       <Routes>
         <Route path="/" element={<Homepage />} />
         <Route path="/projects" element={<Projects />} />
+        <Route path="/archive" element={<ArchiveProjects />} />
         <Route path="/about" element={<About />} />
         <Route path="/videoplayer" element={<VideoPlayer />} />
         <Route path="/warner" element={<Warner />} />
@@ -82,11 +88,16 @@ function AppContent() {
         <Route path="/themuse-search" element={<TheMuseSearch />} />
         <Route path="/themuse-rebrand" element={<TheMuseRebrand />} />
         <Route path="/sandbox" element={<Sandbox />} />
+        <Route path="/explore/work" element={<ExploreWork />} />
+        <Route path="/explore1" element={<ExploreWork />} />
+        <Route path="/explore2" element={<Explore2 />} />
+        <Route path="/all-projects" element={<AllProjects />} />
         <Route path="/design-system" element={<DesignSystem />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
       <Footer />
+      {import.meta.env.DEV && <Agentation />}
     </div>
   );
 }

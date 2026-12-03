@@ -3,7 +3,12 @@ import { gsap } from "gsap";
 import HeaderImg3 from "../assets/images/homepage/hero-image-3.png";
 import Arrow from "../assets/images/homepage/arrow-down.svg?react";
 
-export function Hero() {
+type HeroProps = {
+  /** When false, hero is content-height only (no viewport fill) and hides scroll CTA. */
+  fitViewport?: boolean;
+};
+
+export function Hero({ fitViewport = true }: HeroProps) {
   const leadRef = useRef<HTMLSpanElement>(null);
   const craftRef = useRef<HTMLSpanElement>(null);
   const playRef = useRef<HTMLSpanElement>(null);
@@ -201,9 +206,19 @@ export function Hero() {
   return (
     <div
       id="Header"
-      className="flex justify-top items-center lg:flex-col flex-col bg-brand-primary-20 lg:w-screen lg:h-screen w-[100%] h-auto relative"
+      className={[
+        "relative flex w-full flex-col items-center justify-top bg-brand-primary-20",
+        fitViewport ? "h-auto lg:h-screen lg:w-screen" : "h-auto",
+      ].join(" ")}
     >
-      <div className="responsive-width mt-[100px] h-full flex flex-col">
+      <div
+        className={[
+          "responsive-width flex h-full flex-col",
+          fitViewport
+            ? "mt-[100px]"
+            : "mt-[72px] pb-12 md:mt-[88px] md:pb-16 lg:pb-20",
+        ].join(" ")}
+      >
         <h1
           className="w-full font-black leading-tight overflow-hidden"
           style={{
@@ -220,7 +235,12 @@ export function Hero() {
             Play.
           </span>
         </h1>
-        <div className="flex flex-col lg:flex-row items-center justify-center lg:-mt-24 mt-8 w-full flex-1 gap-8">
+        <div
+          className={[
+            "flex w-full flex-col items-center justify-center gap-8 lg:flex-row",
+            fitViewport ? "mt-8 flex-1 lg:-mt-24" : "mt-10 md:mt-14 lg:mt-16",
+          ].join(" ")}
+        >
           <div ref={textBlockRef} className="text-left lg:w-1/2 w-full">
             <h5 className="w-full">
               I'm Fausto, a Senior Product Designer with 15+ years of
@@ -251,17 +271,19 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <div className="flex flex-col items-center pb-6 lg:mb-10 mb-10">
-        <p className="mb-6">View Work</p>
-        <Arrow
-          className="animate-bounce lg:block hidden cursor-pointer"
-          onClick={() => {
-            document
-              .getElementById("work")
-              ?.scrollIntoView({ behavior: "smooth" });
-          }}
-        />
-      </div>
+      {fitViewport ? (
+        <div className="mb-10 flex flex-col items-center pb-6 lg:mb-10">
+          <p className="mb-6">View Work</p>
+          <Arrow
+            className="hidden animate-bounce cursor-pointer lg:block"
+            onClick={() => {
+              document
+                .getElementById("work")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
+          />
+        </div>
+      ) : null}
     </div>
   );
 }
